@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Team Catalyst Information Officers CBT 1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3f4f6;color:#111827}.container{max-width:900px;margin:0 auto;padding:24px 16px 80px}.header-card{background:linear-gradient(135deg,#064e3b,#047857,#10b981);color:white;padding:24px;border-radius:20px;margin-bottom:18px;box-shadow:0 10px 25px rgba(0,0,0,.18);text-align:center}.header-card h1{margin:0;font-size:34px;font-weight:800;letter-spacing:1px}.header-card h2{margin:8px 0 0;font-size:23px;font-weight:700}.header-details{margin-top:18px;background:rgba(255,255,255,.14);padding:12px;border-radius:14px}.header-details p{margin:6px 0;font-size:15px}.card{background:#fff;border-radius:16px;padding:24px;box-shadow:0 6px 18px rgba(0,0,0,.08);margin-bottom:16px}h1,h2,h3{margin-top:0}input{width:100%;padding:14px;border:2px solid #111827;border-radius:10px;font-size:18px;margin:12px 0 18px}button{border:none;border-radius:10px;padding:12px 18px;font-size:16px;cursor:pointer;background:#047857;color:white;margin:5px;font-weight:600}button.secondary{background:#374151}button.danger{background:#b91c1c}.topbar{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.timer{background:#065f46;color:white;padding:12px 18px;border-radius:10px;font-size:20px;font-weight:bold;box-shadow:0 5px 14px rgba(0,0,0,.14)}.progress{height:10px;background:#e5e7eb;border-radius:100px;overflow:hidden;margin:12px 0}.progress-inner{height:100%;width:0%;background:#047857;transition:width .3s ease}.option{display:flex;align-items:flex-start;gap:10px;padding:12px;margin:10px 0;background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;cursor:pointer;line-height:1.45;white-space:pre-wrap}.option input{width:auto;margin:3px 0 0}.action-row{margin-top:16px}.palette-card{margin-top:14px;background:#f0fdf4;border:1px solid #bbf7d0;box-shadow:none}.nav-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;margin-top:14px}.nav-grid button{margin:0;padding:9px 0;font-size:14px;background:#d1d5db;color:#111827}.nav-grid button.answered{background:#16a34a;color:white}.nav-grid button.current{outline:3px solid #111827}.result-head{background:#ecfdf5;border-left:6px solid #047857}.review-card{border-left:5px solid #d1d5db}.correct{color:#15803d;font-weight:bold}.wrong{color:#b91c1c;font-weight:bold}.correct-option{background:#dcfce7;border-color:#16a34a}.wrong-option{background:#fee2e2;border-color:#dc2626}.hidden{display:none}#questionText,.review-question{white-space:pre-wrap;line-height:1.35}@media(max-width:560px){.container{padding:16px 10px 70px}.card,.header-card{padding:18px}.header-card h1{font-size:28px}.header-card h2{font-size:19px}.nav-grid{grid-template-columns:repeat(5,1fr)}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<div class="container">
+<section id="loginScreen">
+<div class="header-card"><h1>TEAM CATALYST</h1><h2>FCTA CBT PROMOTION MOCK EXAM</h2><div class="header-details"><p><strong>Created by:</strong> Jacinta Njideka Ewuzie</p><p><strong>Powered by:</strong> Team Catalyst</p></div></div>
+<div class="card"><h2>Information Officers Professional Questions — CBT 1</h2><p>Enter your name to begin the 70-question Information Officers professional mock examination.</p><p><strong>Note:</strong> You may attempt this practice CBT as many times as you wish.</p><input id="studentName" placeholder="Enter your name" /><button onclick="startExam()">Start Exam</button></div>
+</section>
+<section id="examScreen" class="hidden">
+<div class="header-card"><h1>TEAM CATALYST</h1><h2>FCTA CBT PROMOTION MOCK EXAM</h2><div class="header-details"><p><strong>Created by:</strong> Jacinta Njideka Ewuzie</p><p><strong>Powered by:</strong> Team Catalyst</p></div></div>
+<div class="topbar"><div><h2>Information Officers Professional Questions — CBT 1</h2><strong id="studentLabel"></strong></div><div class="timer" id="timer">45:00</div></div>
+<div class="progress"><div id="progressInner" class="progress-inner"></div></div>
+<div class="card"><p><strong id="questionCounter"></strong> <span style="float:right">1 point</span></p><h2 id="questionText"></h2><div id="optionsBox"></div><div class="action-row"><button class="secondary" onclick="previousQuestion()">Previous</button><button onclick="nextQuestion()">Next</button><button class="danger" onclick="finishExam()">Finish Exam</button></div><div class="card palette-card"><h3>Question Palette</h3><p>Green means answered. Grey means unanswered.</p><div id="questionPalette" class="nav-grid"></div></div></div>
+</section>
+<section id="resultScreen" class="hidden"></section>
+</div>
+<script>
+const baseQuestions = [
+  {
+    "q": "Which scenario BEST represents effective misinformation management?",
+    "options": [
+      "Delaying response until misinformation naturally loses momentum",
+      "Responding emotionally to critics to discourage further discussion",
+      "Issuing prompt factual clarification through credible official platforms",
+      "Suppressing all online discussion related to the issue"
+    ],
+    "answer": 2,
+    "explanation": "Timely, factual, and credible correction is central to misinformation control.
+
+Relevant Principle/Reference:
+Digital communication and crisis response standards."
+  },
+  {
+    "q": "At an international conference, an Information Officer distributes a press kit containing outdated policy documents that contradict current government positions. What is the STRONGEST implication?",
+    "options": [
+      "The conference organizers may demand reimbursement",
+      "Outdated communication may damage policy credibility and public trust",
+      "Foreign delegates may lose interest in the conference",
+      "Media coverage may become excessively technical"
+    ],
+    "answer": 1,
+    "explanation": "Outdated or contradictory official information undermines confidence in government competence.
+
+Relevant Principle/Reference:
+Accuracy and consistency in public communication."
+  },
+  {
+    "q": "An Information Officer receives a directive to publish only positive media reports in the Ministry’s daily media review. Which action is MOST appropriate?",
+    "options": [
+      "Include balanced coverage reflecting both positive and negative developments",
+      "Remove critical stories to maintain staff morale",
+      "Publish favorable stories first and omit sensitive issues entirely",
+      "Replace critical reports with unofficial online reactions"
+    ],
+    "answer": 0,
+    "explanation": "Media reviews are management tools for informed decision-making, not image filtering exercises.
+
+Relevant Principle/Reference:
+Strategic media monitoring and accountability."
+  },
+  {
+    "q": "A Ministry plans a nationwide campaign using only English-language television advertisements despite low literacy rates in several target communities. What is the MOST significant communication weakness?",
+    "options": [
+      "Excessive dependence on electronic media platforms",
+      "Failure to align communication channels and language with audience realities",
+      "Overexposure of government policy messages nationally",
+      "Inadequate involvement of political office holders in campaign design"
+    ],
+    "answer": 1,
+    "explanation": "Effective communication must consider language accessibility and audience comprehension.
+
+Relevant Principle/Reference:
+Audience analysis and inclusive communication planning."
+  },
+  {
+    "q": "An Information Officer discovers that a speech attributed to a senior official was actually drafted externally and contains policy promises beyond government approval. What is the MOST defensible action?",
+    "options": [
+      "Retain the promises because removing them may offend the speechwriter",
+      "Deliver the speech unchanged since the official will take responsibility publicly",
+      "Revise the content to align strictly with approved government policy",
+      "Omit only the most controversial promises while retaining the rest"
+    ],
+    "answer": 2,
+    "explanation": "Speech content must remain within verified and authorized policy boundaries regardless of authorship.
+
+Relevant Principle/Reference:
+Official speech preparation and policy communication control."
+  },
+  {
+    "q": "Which is the MOST important control purpose of an approved press release clearance process?",
+    "options": [
+      "To ensure every journalist receives identical wording",
+      "To prevent unauthorised, inaccurate, or premature official disclosure",
+      "To reduce the workload of senior management",
+      "To make the release sound more impressive"
+    ],
+    "answer": 1,
+    "explanation": "Clearance is primarily a control mechanism for authority, accuracy, timing, and institutional accountability.
+
+Relevant Principle/Reference:
+Government communication clearance procedure; PSR accountability principle."
+  },
+  {
+    "q": "A Ministry’s press release carries no date, no issuing authority, and no contact point, but the facts are correct. What is the BEST assessment?",
+    "options": [
+      "It is acceptable because factual correctness is the only essential requirement",
+      "It is weak because missing formal elements reduce authenticity and follow-up control",
+      "It should be treated as confidential because no officer signed it",
+      "It is valid once journalists agree to publish it"
+    ],
+    "answer": 1,
+    "explanation": "A press release must be traceable, properly dated, attributable, and professionally structured.
+
+Relevant Principle/Reference:
+Press release writing standards; official documentation control."
+  },
+  {
+    "q": "Which agency is MOST directly responsible for promoting national values, civic responsibility, and public orientation programmes?",
+    "options": [
+      "Nigerian Press Council",
+      "National Orientation Agency",
+      "Federal Radio Corporation of Nigeria",
+      "Voice of Nigeria"
+    ],
+    "answer": 1,
+    "explanation": "The National Orientation Agency focuses on civic education, public enlightenment, national values, and citizen mobilisation.
+
+Relevant Principle/Reference:
+NOA mandate; national public enlightenment functions."
+  },
+  {
+    "q": "A government spokesperson says during a live interview: “Personally, I think the policy is unfair, but officially we support it.” What is the STRONGEST professional defect?",
+    "options": [
+      "The officer used a broadcast platform instead of a written statement",
+      "The officer confused personal opinion with authorised official communication",
+      "The officer failed to mention the Minister’s name",
+      "The officer allowed the journalist to control the interview"
+    ],
+    "answer": 1,
+    "explanation": "A spokesperson must not undermine official communication by inserting personal views into an authorised platform.
+
+Relevant Principle/Reference:
+Official spokesperson conduct; civil service neutrality and discipline."
+  },
+  {
+    "q": "Which is the MOST appropriate description of internal communication in government?",
+    "options": [
+      "Communication from MDAs to citizens through the mass media",
+      "Communication among officers, departments, and official channels within government",
+      "Communication designed mainly to improve newspaper coverage",
+      "Communication issued only by Ministers to international audiences"
+    ],
+    "answer": 1,
+    "explanation": "Internal communication concerns information flow within the organisation or government system.
+
+Relevant Principle/Reference:
+Government communication structure and administrative coordination."
+  },
+  {
+    "q": "A hostile journalist repeatedly asks whether a Minister should resign over a policy failure. What is the MOST appropriate response by an Information Officer?",
+    "options": [
+      "Attack the journalist’s motives and defend the Minister personally",
+      "Refuse to answer all further questions from that media house",
+      "Redirect to verified facts, approved institutional position, and corrective actions",
+      "Admit failure immediately to appear transparent"
+    ],
+    "answer": 2,
+    "explanation": "Hostile media should be handled calmly, factually, and within authorised messaging boundaries.
+
+Relevant Principle/Reference:
+Media relations ethics; interview coordination procedure."
+  },
+  {
+    "q": "Which is the LEAST appropriate feature of an official government press release?",
+    "options": [
+      "Clear headline reflecting the main issue",
+      "Lead paragraph containing the most important facts",
+      "Emotional language designed to embarrass critics",
+      "Attribution to the proper official source"
+    ],
+    "answer": 2,
+    "explanation": "Official releases should be factual, restrained, objective, and institutionally responsible.
+
+Relevant Principle/Reference:
+Press release tone and objectivity standards."
+  },
+  {
+    "q": "The “inverted pyramid” style in press release writing is BEST applied when:",
+    "options": [
+      "background information appears before the main announcement",
+      "the most important information appears first, followed by supporting details",
+      "quotations are placed before facts to make the story lively",
+      "all paragraphs are written in equal length"
+    ],
+    "answer": 1,
+    "explanation": "The inverted pyramid prioritises the main facts early so editors and readers grasp the core message quickly.
+
+Relevant Principle/Reference:
+Press release structure and newsroom usability."
+  },
+  {
+    "q": "Which action MOST clearly violates proper handling of sensitive government information?",
+    "options": [
+      "Keeping classified documents in a secured registry",
+      "Seeking clearance before responding to a media enquiry",
+      "Discussing an unapproved memo with journalists off-record",
+      "Referring technical questions to the relevant department"
+    ],
+    "answer": 2,
+    "explanation": "“Off-record” discussion does not remove the duty of confidentiality or authorisation.
+
+Relevant Principle/Reference:
+Official Secrets principle; authorised disclosure procedure."
+  },
+  {
+    "q": "What is the MOST defensible role of media monitoring in an MDA?",
+    "options": [
+      "Identifying only journalists who criticise government",
+      "Tracking coverage, public sentiment, misinformation risks, and emerging issues",
+      "Producing favourable headlines for senior officers",
+      "Replacing formal public consultation"
+    ],
+    "answer": 1,
+    "explanation": "Media monitoring supports decision-making, reputation management, and timely communication response.
+
+Relevant Principle/Reference:
+Strategic media monitoring and public communication control."
+  },
+  {
+    "q": "Which statement BEST distinguishes public enlightenment from propaganda?",
+    "options": [
+      "Public enlightenment informs and educates citizens using factual communication, while propaganda manipulates perception through biased or misleading presentation",
+      "Public enlightenment is always done by radio, while propaganda is always done online",
+      "Public enlightenment is used only during emergencies, while propaganda is used only during elections",
+      "Public enlightenment targets rural citizens, while propaganda targets urban citizens"
+    ],
+    "answer": 0,
+    "explanation": "The key distinction is ethical purpose, factual integrity, and respect for public judgment.
+
+Relevant Principle/Reference:
+Communication ethics; public accountability principle."
+  },
+  {
+    "q": "A Ministry wants to announce a major intervention but cannot yet disclose beneficiary names due to verification issues. What is the MOST appropriate approach?",
+    "options": [
+      "Announce only verified details and explain that beneficiary verification is ongoing",
+      "Publish estimated beneficiary names to satisfy public curiosity",
+      "Release unofficial names through friendly media houses",
+      "Avoid all communication until every administrative process ends"
+    ],
+    "answer": 0,
+    "explanation": "The officer should communicate what is verified, avoid speculation, and maintain transparency about limits.
+
+Relevant Principle/Reference:
+Factual disclosure and controlled transparency."
+  },
+  {
+    "q": "Which agency has the MOST direct regulatory responsibility over broadcasting standards in Nigeria?",
+    "options": [
+      "National Broadcasting Commission",
+      "News Agency of Nigeria",
+      "Nigerian Television Authority",
+      "Federal Ministry of Information and National Orientation"
+    ],
+    "answer": 0,
+    "explanation": "The National Broadcasting Commission regulates broadcasting standards and broadcast operations.
+
+Relevant Principle/Reference:
+NBC regulatory mandate."
+  },
+  {
+    "q": "A communication log is MOST useful because it:",
+    "options": [
+      "replaces the need for formal approval",
+      "records communication actions, timing, responsibility, and follow-up for accountability",
+      "allows officers to avoid responding to difficult enquiries",
+      "proves that every media report is accurate"
+    ],
+    "answer": 1,
+    "explanation": "Logs create traceability and support institutional memory, supervision, and audit review.
+
+Relevant Principle/Reference:
+Official documentation and records management standards."
+  },
+  {
+    "q": "Which is the MOST appropriate first step in planning a public enlightenment campaign?",
+    "options": [
+      "Selecting popular musicians for publicity",
+      "Printing posters before approval delays occur",
+      "Defining the target audience, objective, message, and channels",
+      "Asking media houses to determine the campaign theme"
+    ],
+    "answer": 2,
+    "explanation": "Campaign planning begins with clear objectives, audience understanding, message design, and channel strategy.
+
+Relevant Principle/Reference:
+Campaign communication planning principles."
+  },
+  {
+    "q": "Which is the MOST serious weakness in a press briefing where officials speak without an agreed briefing note?",
+    "options": [
+      "Journalists may ask fewer questions",
+      "The venue may appear poorly arranged",
+      "Responses may become inconsistent or unauthorised",
+      "The briefing may last longer than scheduled"
+    ],
+    "answer": 2,
+    "explanation": "A briefing note controls facts, tone, authority, and consistency.
+
+Relevant Principle/Reference:
+Press briefing procedure; communication clearance control."
+  },
+  {
+    "q": "A Ministry receives damaging but accurate media coverage on delayed project delivery. What is the MOST defensible communication response?",
+    "options": [
+      "Blacklist the media house from future briefings",
+      "Acknowledge the issue, explain corrective steps, and avoid false denial",
+      "Accuse critics of sabotaging government efforts",
+      "Publish only unrelated success stories to distract attention"
+    ],
+    "answer": 1,
+    "explanation": "Reputation is better protected by factual accountability than suppression or diversion.
+
+Relevant Principle/Reference:
+Public accountability; crisis communication ethics."
+  },
+  {
+    "q": "Which agency is primarily responsible for gathering and distributing news to media organisations in Nigeria?",
+    "options": [
+      "Voice of Nigeria",
+      "Nigerian Press Council",
+      "News Agency of Nigeria",
+      "National Orientation Agency"
+    ],
+    "answer": 2,
+    "explanation": "NAN functions as Nigeria’s official news agency, supplying news content to media organisations.
+
+Relevant Principle/Reference:
+Mandate of News Agency of Nigeria."
+  },
+  {
+    "q": "An Information Officer is asked to publish minutes of an internal management meeting on the Ministry website. What is the BEST response?",
+    "options": [
+      "Publish immediately because minutes are official documents",
+      "Publish only after determining approval, sensitivity, and disclosure status",
+      "Remove names and publish without further clearance",
+      "Give the minutes to journalists instead of uploading them"
+    ],
+    "answer": 1,
+    "explanation": "Not every official document is automatically public. Sensitivity, authority, and disclosure procedure must be considered.
+
+Relevant Principle/Reference:
+Official records control; confidentiality principle."
+  },
+  {
+    "q": "Which is the LEAST appropriate conduct during interview coordination?",
+    "options": [
+      "Confirming the subject, timing, format, and authorised spokesperson",
+      "Preparing key messages and anticipated questions",
+      "Allowing an unbriefed officer to speak because the journalist is friendly",
+      "Ensuring responses remain within approved mandate"
+    ],
+    "answer": 2,
+    "explanation": "Friendliness of a journalist does not remove the need for preparation, authority, and control.
+
+Relevant Principle/Reference:
+Interview coordination and media relations procedure."
+  },
+  {
+    "q": "A leaked draft memo appears online before policy approval. What is the MOST appropriate first official communication step?",
+    "options": [
+      "Confirm the memo so citizens do not speculate",
+      "Issue a controlled statement that only approved policy positions are official",
+      "Attack those sharing the memo online",
+      "Release the final policy immediately to regain control"
+    ],
+    "answer": 1,
+    "explanation": "A draft memo is not an approved position. The response should protect accuracy without validating unauthorised leakage.
+
+Relevant Principle/Reference:
+Official secrecy; policy communication clearance."
+  },
+  {
+    "q": "What is the BEST test of whether a government message is suitable for public release?",
+    "options": [
+      "Whether it sounds impressive to senior officers",
+      "Whether it is accurate, authorised, clear, and in the public interest",
+      "Whether journalists are likely to praise it",
+      "Whether it avoids all difficult facts"
+    ],
+    "answer": 1,
+    "explanation": "Official communication must satisfy authority, accuracy, clarity, and public accountability.
+
+Relevant Principle/Reference:
+Government information dissemination standards."
+  },
+  {
+    "q": "At an official ceremony, the programme lists a lower-ranking guest to speak before the designated chief host without approval. What is the STRONGEST protocol concern?",
+    "options": [
+      "The event may start late",
+      "The master of ceremony may become nervous",
+      "The order of precedence may be breached",
+      "Photographers may miss important shots"
+    ],
+    "answer": 2,
+    "explanation": "Official functions require observance of approved hierarchy and order of precedence.
+
+Relevant Principle/Reference:
+Protocol and official ceremony procedure."
+  },
+  {
+    "q": "Which is the MOST appropriate function of Voice of Nigeria?",
+    "options": [
+      "Regulating private radio and television stations",
+      "Broadcasting Nigeria’s views and perspectives to external audiences",
+      "Accrediting journalists for all government events",
+      "Investigating misconduct by newspaper editors"
+    ],
+    "answer": 1,
+    "explanation": "Voice of Nigeria projects Nigeria’s image and perspectives to international audiences.
+
+Relevant Principle/Reference:
+Mandate of Voice of Nigeria."
+  },
+  {
+    "q": "A draft press release quotes a Minister as saying a programme “has ended poverty in the FCT,” although available data only shows limited household support. What is the MOST defensible edit?",
+    "options": [
+      "Retain the quote because quotations are personal expressions",
+      "Remove or qualify the claim to reflect verified programme impact",
+      "Publish the claim but add photographs of beneficiaries",
+      "Attribute the statement to “stakeholders” instead of the Minister"
+    ],
+    "answer": 1,
+    "explanation": "Official quotes must not make unverifiable or exaggerated claims.
+
+Relevant Principle/Reference:
+Accuracy, attribution, and official tone in press release writing."
+  },
+  {
+    "q": "Which is the STRONGEST reason internal communication must precede external communication on sensitive policy issues?",
+    "options": [
+      "It gives staff gossip before the public hears the news",
+      "It ensures officers understand the approved position and do not contradict government publicly",
+      "It allows departments to lobby media houses privately",
+      "It delays public scrutiny until controversy reduces"
+    ],
+    "answer": 1,
+    "explanation": "Internal alignment helps prevent inconsistent messaging and unauthorised interpretations.
+
+Relevant Principle/Reference:
+Government communication flow and internal coordination."
+  },
+  {
+    "q": "A Ministry’s Facebook page posts a correction to misinformation but uses insulting language against citizens who believed the false story. What is the MOST appropriate assessment?",
+    "options": [
+      "The correction is acceptable because misinformation is dangerous",
+      "The tone damages public trust even if the correction is factual",
+      "Insults are acceptable when defending government reputation",
+      "Social media tone is not governed by official communication ethics"
+    ],
+    "answer": 1,
+    "explanation": "Public correction must remain factual, respectful, and professional.
+
+Relevant Principle/Reference:
+Digital communication ethics; public accountability."
+  },
+  {
+    "q": "Which document is MOST suitable for giving a senior officer concise background, current position, risks, and recommended lines before a media engagement?",
+    "options": [
+      "Vote of thanks",
+      "Briefing note",
+      "Newspaper editorial",
+      "Attendance register"
+    ],
+    "answer": 1,
+    "explanation": "A briefing note prepares decision-makers or spokespersons with controlled, relevant information.
+
+Relevant Principle/Reference:
+Official correspondence and briefing documentation."
+  },
+  {
+    "q": "An Information Officer receives two versions of a speech from different aides, each with conflicting policy commitments. What is the MOST defensible action?",
+    "options": [
+      "Combine both versions to satisfy all parties",
+      "Use the more politically attractive version",
+      "Seek confirmation of the approved version through proper authority",
+      "Deliver the shorter version to reduce risk"
+    ],
+    "answer": 2,
+    "explanation": "Conflicting drafts require authority clarification, not personal selection.
+
+Relevant Principle/Reference:
+Speech preparation control; authorised policy communication."
+  },
+  {
+    "q": "Which is the LEAST appropriate use of a government press conference?",
+    "options": [
+      "Explaining an approved policy decision",
+      "Clarifying public concerns with verified facts",
+      "Announcing unapproved proposals to test public reaction",
+      "Providing coordinated updates during a crisis"
+    ],
+    "answer": 2,
+    "explanation": "Government press conferences should not be used to float unauthorised policy positions.
+
+Relevant Principle/Reference:
+Media conference procedure; policy approval control."
+  },
+  {
+    "q": "Which control element is MOST critical before an Information Officer releases a statement on a sensitive inter-agency matter?",
+    "options": [
+      "The statement should contain strong language to show institutional confidence",
+      "The statement should be sent first to journalists with wide circulation",
+      "The statement should avoid mentioning any department by name",
+      "The statement should reflect cleared, authorised, and harmonised inter-agency position"
+    ],
+    "answer": 3,
+    "explanation": "Sensitive inter-agency communication requires harmonisation to prevent contradiction, blame-shifting, or unauthorised disclosure.
+
+Relevant Principle/Reference:
+Government communication coordination; authorised disclosure procedure."
+  },
+  {
+    "q": "A journalist asks an Information Officer to confirm rumours of mass staff redeployment before internal circulars have been issued. What is the MOST appropriate response?",
+    "options": [
+      "State that no official communication has been authorised on the matter",
+      "Confirm only the departments already mentioned online",
+      "Deny the rumour completely even if discussions are ongoing",
+      "Ask affected staff to brief the journalist privately"
+    ],
+    "answer": 0,
+    "explanation": "Unissued internal administrative decisions should not be confirmed through the media before authorised internal communication.
+
+Relevant Principle/Reference:
+Internal communication flow; administrative confidentiality."
+  },
+  {
+    "q": "A Ministry’s campaign message is technically accurate but uses terms that the target community is unlikely to understand. What is the STRONGEST weakness?",
+    "options": [
+      "The message may not impress senior officials",
+      "The campaign may attract fewer television stations",
+      "The message fails the test of audience suitability and clarity",
+      "The communication budget may be too small"
+    ],
+    "answer": 2,
+    "explanation": "Public enlightenment requires messages that are not only accurate but understandable to the intended audience.
+
+Relevant Principle/Reference:
+Audience analysis; clarity in public communication."
+  },
+  {
+    "q": "Which is the LEAST appropriate reason for issuing a press release?",
+    "options": [
+      "To announce an approved public policy decision",
+      "To punish a critical media house by controlling the narrative",
+      "To clarify verified facts during public controversy",
+      "To inform citizens of a government programme affecting them"
+    ],
+    "answer": 1,
+    "explanation": "A press release is an official information tool, not an instrument of retaliation or media intimidation.
+
+Relevant Principle/Reference:
+Media relations ethics; public information responsibility."
+  },
+  {
+    "q": "During a security-related incident, an Information Officer receives confirmed operational details that security agencies have not cleared for public release. What is the MOST defensible action?",
+    "options": [
+      "Release the details because they are confirmed",
+      "Share the information only with trusted editors under embargo",
+      "Publish a general reassurance while withholding uncleared sensitive details",
+      "Post the details briefly and delete them once the public is informed"
+    ],
+    "answer": 2,
+    "explanation": "Accuracy alone does not justify release where security clearance and public safety are involved.
+
+Relevant Principle/Reference:
+Sensitive government information handling; public safety communication."
+  },
+  {
+    "q": "A media monitoring report lists daily headlines but gives no analysis of risk, tone, misinformation, or stakeholder reaction. What is the BEST assessment?",
+    "options": [
+      "It is sufficient because senior officers can interpret headlines themselves",
+      "It is incomplete as a management tool for decision-making",
+      "It is better than analytical reporting because it avoids bias",
+      "It should be treated as confidential intelligence"
+    ],
+    "answer": 1,
+    "explanation": "Monitoring must support judgement and response planning, not merely compile mentions.
+
+Relevant Principle/Reference:
+Strategic media monitoring and reporting standards."
+  },
+  {
+    "q": "Which action BEST reflects proper management of an official government social media account?",
+    "options": [
+      "Posting immediately once a senior aide sends a message",
+      "Sharing political content where it supports government visibility",
+      "Using approved content, controlled access, and documented posting responsibility",
+      "Allowing multiple officers to use one password for convenience"
+    ],
+    "answer": 2,
+    "explanation": "Official digital communication requires authorisation, access control, and accountability.
+
+Relevant Principle/Reference:
+Digital communication governance; official records control."
+  },
+  {
+    "q": "At a public event, an Information Officer notices that the compere introduces a visiting Permanent Secretary after a lower-ranking guest has already spoken. What is the MOST appropriate interpretation?",
+    "options": [
+      "It may indicate a breach of protocol and order of precedence",
+      "It is harmless because introductions are ceremonial only",
+      "It is acceptable if the audience does not complain",
+      "It becomes an issue only if the media reports it negatively"
+    ],
+    "answer": 0,
+    "explanation": "Protocol errors can signal institutional disrespect and poor official coordination.
+
+Relevant Principle/Reference:
+Protocol hierarchy; order of precedence."
+  },
+  {
+    "q": "A draft public notice contains correct facts but omits the effective date of a new service requirement. What is the STRONGEST communication risk?",
+    "options": [
+      "Citizens may be unable to know when compliance obligations begin",
+      "The notice may appear too brief for newspaper publication",
+      "The Ministry may receive fewer compliments for the reform",
+      "Journalists may request photographs of the responsible officers"
+    ],
+    "answer": 0,
+    "explanation": "A public notice must enable citizens to understand what applies, to whom, and from when.
+
+Relevant Principle/Reference:
+Public communication clarity and citizen compliance."
+  },
+  {
+    "q": "Which is the MOST defensible distinction between publicity and public relations in government communication?",
+    "options": [
+      "Publicity seeks visibility, while public relations manages sustained relationships, trust, and institutional perception",
+      "Publicity is always ethical, while public relations is usually manipulative",
+      "Publicity is internal communication, while public relations is only for foreign audiences",
+      "Publicity requires legal approval, while public relations does not"
+    ],
+    "answer": 0,
+    "explanation": "Publicity focuses on exposure; public relations is broader and includes reputation, trust, feedback, and stakeholder engagement.
+
+Relevant Principle/Reference:
+Public relations and image management concepts."
+  },
+  {
+    "q": "A Minister’s aide asks the Information Officer to “soften” a report by deleting citizens’ complaints collected during community engagement. What is the MOST appropriate response?",
+    "options": [
+      "Delete the complaints because raw public feedback may embarrass government",
+      "Keep only complaints from politically neutral communities",
+      "Replace complaints with photographs showing attendance",
+      "Present the complaints accurately with analysis and recommended responses"
+    ],
+    "answer": 3,
+    "explanation": "Community feedback is a management resource. Removing it distorts engagement outcomes and weakens accountability.
+
+Relevant Principle/Reference:
+Stakeholder engagement; public accountability reporting."
+  },
+  {
+    "q": "Which agency is MOST directly associated with public service broadcasting by radio at the federal level?",
+    "options": [
+      "Federal Radio Corporation of Nigeria",
+      "Nigerian Press Council",
+      "National Broadcasting Commission",
+      "News Agency of Nigeria"
+    ],
+    "answer": 0,
+    "explanation": "FRCN is the federal public radio broadcasting organisation, distinct from broadcast regulation or news agency functions.
+
+Relevant Principle/Reference:
+Mandate of FRCN."
+  },
+  {
+    "q": "A press release quotes “a senior official” without name or designation on a major policy issue. What is the BEST assessment?",
+    "options": [
+      "It improves flexibility because no officer can be personally questioned",
+      "It is acceptable where the quotation supports government image",
+      "It weakens attribution, authority, and credibility of the release",
+      "It is preferable to quoting a Minister directly"
+    ],
+    "answer": 2,
+    "explanation": "Official quotations should be properly attributed unless there is a justified and approved reason for anonymity.
+
+Relevant Principle/Reference:
+Press release attribution and sourcing standards."
+  },
+  {
+    "q": "A Ministry intends to announce a new regulation through only a newspaper advert, although most affected citizens rely on radio and community leaders. What is the MOST serious planning defect?",
+    "options": [
+      "Failure to match channel selection with audience access patterns",
+      "Excessive reliance on public consultation",
+      "Overuse of traditional media formats",
+      "Failure to involve international media"
+    ],
+    "answer": 0,
+    "explanation": "Channel choice must follow audience behaviour, access, literacy, and urgency.
+
+Relevant Principle/Reference:
+Campaign communication planning; media selection."
+  },
+  {
+    "q": "An Information Officer is asked to respond to criticism by publishing private personal details of a vocal citizen critic. What is the MOST defensible action?",
+    "options": [
+      "Publish only details already circulating on social media",
+      "Release the details if the criticism is misleading",
+      "Send the details privately to friendly journalists",
+      "Refuse and recommend a factual response addressing the issue, not the person"
+    ],
+    "answer": 3,
+    "explanation": "Official communication must not misuse state platforms to intimidate citizens or expose personal information.
+
+Relevant Principle/Reference:
+Communication ethics; privacy, fairness, and public accountability."
+  },
+  {
+    "q": "Which is the MOST appropriate reason an Information Officer should avoid releasing unofficial casualty figures during a national emergency?",
+    "options": [
+      "Casualty figures are always confidential permanently",
+      "Incorrect figures may create panic, damage credibility, and disrupt coordinated response",
+      "Journalists generally prefer unofficial figures from citizens",
+      "Emergency communication should focus only on positive developments"
+    ],
+    "answer": 1,
+    "explanation": "Premature or inaccurate casualty reporting can undermine trust, escalate panic, and complicate emergency management.
+
+Relevant Principle/Reference:
+Crisis communication and verification standards."
+  },
+  {
+    "q": "A Ministry’s social media account responds emotionally to online criticism using insulting language. What is the STRONGEST institutional risk?",
+    "options": [
+      "The account may lose internet followers temporarily",
+      "Citizens may confuse the account with a private blog",
+      "Official communication credibility and professionalism may be damaged",
+      "Journalists may stop attending press conferences completely"
+    ],
+    "answer": 2,
+    "explanation": "Official platforms must maintain professionalism regardless of provocation or criticism.
+
+Relevant Principle/Reference:
+Digital communication ethics; public accountability."
+  },
+  {
+    "q": "Which is the LEAST appropriate feature of a government briefing note prepared for a senior official?",
+    "options": [
+      "Concise background information",
+      "Recommended speaking points",
+      "Emotional attacks against critics",
+      "Key risks and likely questions"
+    ],
+    "answer": 2,
+    "explanation": "Briefing notes should support informed, controlled, and professional communication.
+
+Relevant Principle/Reference:
+Official correspondence and briefing standards."
+  },
+  {
+    "q": "An Information Officer receives conflicting instructions from two senior officials concerning a press release. What is the MOST defensible action?",
+    "options": [
+      "Publish the version likely to attract better media coverage",
+      "Suspend publication until proper authority clarifies the approved position",
+      "Combine both instructions into one statement",
+      "Release both versions to different media houses"
+    ],
+    "answer": 1,
+    "explanation": "Conflicting authority requires clarification through proper administrative hierarchy.
+
+Relevant Principle/Reference:
+Government communication chain and administrative procedure."
+  },
+  {
+    "q": "Which agency is MOST directly responsible for regulating professional conduct and ethical standards within the Nigerian press industry?",
+    "options": [
+      "Nigerian Press Council",
+      "Federal Radio Corporation of Nigeria",
+      "News Agency of Nigeria",
+      "Voice of Nigeria"
+    ],
+    "answer": 0,
+    "explanation": "The Nigerian Press Council promotes professional standards and ethical conduct in the press.
+
+Relevant Principle/Reference:
+Mandate of Nigerian Press Council."
+  },
+  {
+    "q": "A Ministry plans a crisis press conference immediately after a major systems failure. Which action is MOST appropriate before the briefing begins?",
+    "options": [
+      "Ensure key facts are verified and spokesperson roles clearly assigned",
+      "Restrict all questions to prevent embarrassment",
+      "Release unconfirmed technical explanations to appear responsive",
+      "Delay all communication indefinitely until investigations are completed"
+    ],
+    "answer": 0,
+    "explanation": "Crisis communication requires coordination, verified facts, and controlled spokesperson responsibility.
+
+Relevant Principle/Reference:
+Emergency communication coordination procedure."
+  },
+  {
+    "q": "Which is the MOST important reason government communication should distinguish clearly between facts and opinions?",
+    "options": [
+      "Opinions generally receive lower media coverage",
+      "Facts support accountability, while opinions may distort official neutrality",
+      "Citizens usually ignore opinion-based communication",
+      "Government communication should avoid all interpretation entirely"
+    ],
+    "answer": 1,
+    "explanation": "Official communication must remain factual, balanced, and institutionally defensible.
+
+Relevant Principle/Reference:
+Objectivity and neutrality in public communication."
+  },
+  {
+    "q": "A press release contains accurate information but no quotation from an authorised official. What is the STRONGEST professional concern?",
+    "options": [
+      "The release may lack authority and human attribution",
+      "Journalists will automatically reject the release",
+      "Quotations are mandatory in every paragraph",
+      "The release becomes legally invalid immediately"
+    ],
+    "answer": 0,
+    "explanation": "Authorised quotations strengthen credibility, accountability, and institutional ownership.
+
+Relevant Principle/Reference:
+Press release attribution and sourcing standards."
+  },
+  {
+    "q": "Which communication channel is MOST suitable for urgent sensitisation in rural communities with limited literacy and internet access?",
+    "options": [
+      "Online newspaper advertisements",
+      "Printed technical reports",
+      "Radio broadcasts and community engagement channels",
+      "International television interviews"
+    ],
+    "answer": 2,
+    "explanation": "Effective communication depends on audience accessibility and comprehension capacity.
+
+Relevant Principle/Reference:
+Audience targeting and communication channel selection."
+  },
+  {
+    "q": "An Information Officer discovers that a campaign report inflated attendance figures to satisfy performance expectations. What is the MOST defensible action?",
+    "options": [
+      "Retain the figures because campaign estimates are rarely exact",
+      "Correct or escalate the discrepancy through proper channels",
+      "Remove only the most exaggerated numbers",
+      "Ignore the issue if no audit has started"
+    ],
+    "answer": 1,
+    "explanation": "False reporting creates accountability, audit, and integrity risks.
+
+Relevant Principle/Reference:
+PSR accountability and integrity provisions."
+  },
+  {
+    "q": "Which statement BEST reflects proper handling of hostile media questions?",
+    "options": [
+      "Refuse all difficult questions automatically",
+      "Respond with verified facts while maintaining professional composure",
+      "Expose the journalist’s political affiliations publicly",
+      "Redirect every question to another agency regardless of relevance"
+    ],
+    "answer": 1,
+    "explanation": "Professional media handling requires calm factual engagement, not hostility or evasion.
+
+Relevant Principle/Reference:
+Media relations and interview conduct principles."
+  },
+  {
+    "q": "A Ministry’s official statement on a controversial issue is released through an officer’s personal social media account before appearing on official channels. What is the STRONGEST procedural weakness?",
+    "options": [
+      "The message may receive excessive public attention",
+      "Personal accounts generally attract lower credibility",
+      "Official communication channels and approval flow were bypassed",
+      "Citizens may misunderstand the formatting style used online"
+    ],
+    "answer": 2,
+    "explanation": "Government communication must originate through authorised institutional channels.
+
+Relevant Principle/Reference:
+Official communication control and digital governance."
+  },
+  {
+    "q": "Which is the MOST defensible reason embargoes are used in government communication?",
+    "options": [
+      "To permanently restrict journalists from reporting sensitive matters",
+      "To allow coordinated release timing and accurate preparation by media organisations",
+      "To reduce public access to government activities",
+      "To prevent journalists from asking follow-up questions"
+    ],
+    "answer": 1,
+    "explanation": "Embargoes support orderly, simultaneous, and properly prepared dissemination.
+
+Relevant Principle/Reference:
+Embargo management and media coordination standards."
+  },
+  {
+    "q": "A government awareness campaign achieves high media exposure but poor public participation. What is the MOST likely explanation?",
+    "options": [
+      "Visibility alone did not translate into audience trust or behavioural response",
+      "Media exposure automatically reduces citizen participation",
+      "Campaigns succeed only when foreign media organisations participate",
+      "Public participation is unrelated to communication quality"
+    ],
+    "answer": 0,
+    "explanation": "Communication success is measured not only by visibility but by behavioural impact and engagement.
+
+Relevant Principle/Reference:
+Behavioural change communication principles."
+  },
+  {
+    "q": "Which document is MOST suitable for recording deliberations, decisions, and action points during official meetings?",
+    "options": [
+      "Press release",
+      "Situation report",
+      "Minutes of meeting",
+      "Executive summary"
+    ],
+    "answer": 2,
+    "explanation": "Minutes formally capture proceedings, decisions, responsibilities, and follow-up actions.
+
+Relevant Principle/Reference:
+Official documentation and records management."
+  },
+  {
+    "q": "An Information Officer notices that a draft speech contains promises beyond approved budgetary allocation. What is the MOST appropriate action?",
+    "options": [
+      "Remove or qualify the promises pending proper approval",
+      "Retain the promises because speeches are aspirational",
+      "Shift responsibility to the speechwriter entirely",
+      "Publish the speech only on social media platforms"
+    ],
+    "answer": 0,
+    "explanation": "Official speeches must align with approved policy and financial realities.
+
+Relevant Principle/Reference:
+Speech preparation and policy communication control."
+  },
+  {
+    "q": "Which factor is MOST important in evaluating the effectiveness of a public enlightenment campaign?",
+    "options": [
+      "Number of colourful posters produced",
+      "Frequency of official speeches delivered",
+      "Extent to which target audience understanding or behaviour improved",
+      "Number of journalists invited to campaign launch events"
+    ],
+    "answer": 2,
+    "explanation": "Campaign effectiveness depends on impact, not merely publicity volume.
+
+Relevant Principle/Reference:
+Campaign evaluation and behavioural communication standards."
+  },
+  {
+    "q": "A Ministry responds to criticism by selectively releasing only favourable data while concealing contradictory verified findings. What is the STRONGEST ethical concern?",
+    "options": [
+      "The Ministry may receive too much media attention",
+      "Selective disclosure may mislead the public and distort accountability",
+      "Citizens may become overdependent on government information",
+      "Journalists may request longer interviews"
+    ],
+    "answer": 1,
+    "explanation": "Selective disclosure undermines transparency, fairness, and informed public judgment.
+
+Relevant Principle/Reference:
+Communication ethics and public accountability."
+  },
+  {
+    "q": "Which statement BEST describes the role of external communication in government?",
+    "options": [
+      "Communication restricted to internal staff circulars",
+      "Communication used only during national emergencies",
+      "Communication directed from government institutions to the public and stakeholders",
+      "Communication intended solely for foreign governments"
+    ],
+    "answer": 2,
+    "explanation": "External communication manages government interaction with citizens, media, and stakeholders.
+
+Relevant Principle/Reference:
+Government communication structure and public engagement."
+  },
+  {
+    "q": "An Information Officer is instructed to issue a statement immediately after a crisis despite incomplete information. What is the MOST defensible response?",
+    "options": [
+      "Release assumptions quickly before rumours spread further",
+      "Delay all communication until every detail becomes available",
+      "Publish unofficial online reports to appear responsive",
+      "Issue a verified holding statement while investigations continue"
+    ],
+    "answer": 3,
+    "explanation": "A holding statement balances timeliness with accuracy and institutional responsibility.
+
+Relevant Principle/Reference:
+Crisis communication and misinformation management procedure."
+  }
+];
+let questions=[],currentQuestion=0,answers=[],timerInterval,timeLeft=45*60,startTime,examSubmitted=false;const EXAM_DURATION_SECONDS=45*60;
+function shuffleArray(a){return[...a].sort(()=>Math.random()-.5)}
+function shuffleOptions(q){const o=q.options.map((option,index)=>({option,originalIndex:index}));const s=shuffleArray(o);return{...q,options:s.map(i=>i.option),answer:s.findIndex(i=>i.originalIndex===q.answer)}}
+function buildQuestions(){questions=shuffleArray(baseQuestions).map(shuffleOptions);answers=Array(questions.length).fill(null)}
+function startExam(){clearInterval(timerInterval);timeLeft=EXAM_DURATION_SECONDS;currentQuestion=0;examSubmitted=false;const name=document.getElementById('studentName').value.trim()||'Team Catalyst';document.getElementById('studentLabel').textContent=name;document.getElementById('loginScreen').classList.add('hidden');document.getElementById('resultScreen').classList.add('hidden');document.getElementById('examScreen').classList.remove('hidden');buildQuestions();startTime=Date.now();document.getElementById('timer').textContent='45:00';renderQuestion();renderPalette();timerInterval=setInterval(updateTimer,1000)}
+function updateTimer(){if(timeLeft<=0){document.getElementById('timer').textContent='00:00';finishExam(true);return}timeLeft--;const m=String(Math.floor(timeLeft/60)).padStart(2,'0'),s=String(timeLeft%60).padStart(2,'0');document.getElementById('timer').textContent=`${m}:${s}`;if(timeLeft<=0){document.getElementById('timer').textContent='00:00';finishExam(true)}}
+function renderQuestion(){const item=questions[currentQuestion];document.getElementById('questionCounter').textContent=`${currentQuestion+1}.`;document.getElementById('questionText').textContent=item.q;const box=document.getElementById('optionsBox');box.innerHTML='';item.options.forEach((option,index)=>{const label=document.createElement('label');label.className='option';label.innerHTML=`<input type="radio" name="option" ${answers[currentQuestion]===index?'checked':''} onchange="selectAnswer(${index})"> <span>${option}</span>`;box.appendChild(label)});document.getElementById('progressInner').style.width=`${((currentQuestion+1)/questions.length)*100}%`;renderPalette()}
+function selectAnswer(i){answers[currentQuestion]=i;renderPalette()}
+function nextQuestion(){if(currentQuestion<questions.length-1){currentQuestion++;renderQuestion()}}
+function previousQuestion(){if(currentQuestion>0){currentQuestion--;renderQuestion()}}
+function goToQuestion(i){currentQuestion=i;renderQuestion()}
+function renderPalette(){const p=document.getElementById('questionPalette');p.innerHTML='';questions.forEach((_,i)=>{const b=document.createElement('button');b.textContent=i+1;if(answers[i]!==null)b.classList.add('answered');if(i===currentQuestion)b.classList.add('current');b.onclick=()=>goToQuestion(i);p.appendChild(b)})}
+function finishExam(auto=false){if(examSubmitted)return;if(!auto&&!confirm('Are you sure you want to finish the examination?'))return;examSubmitted=true;clearInterval(timerInterval);const usedRaw=Math.floor((Date.now()-startTime)/1000),capped=Math.min(usedRaw,EXAM_DURATION_SECONDS);let correct=0;questions.forEach((q,i)=>{if(answers[i]===q.answer)correct++});const total=questions.length,percent=Math.round((correct/total)*100),duration=`${Math.floor(capped/60)}:${String(capped%60).padStart(2,'0')}`;document.getElementById('examScreen').classList.add('hidden');const result=document.getElementById('resultScreen');result.classList.remove('hidden');result.innerHTML=`<div class="header-card"><h1>TEAM CATALYST</h1><h2>FCTA CBT PROMOTION MOCK EXAM</h2><div class="header-details"><p><strong>Created by:</strong> Jacinta Njideka Ewuzie</p><p><strong>Powered by:</strong> Team Catalyst</p></div></div><div class="card result-head"><h2>Information Officers Professional Questions — CBT 1</h2><h2>You have come to the end of the Examination. Thanks for trying.</h2><h2>Your score: ${percent}% &nbsp; ${correct}/${total}</h2><p><strong>Duration:</strong> ${duration}</p><h2 class="correct">${percent>=70?'Congratulations! You hit the 70% pass mark. Well done.':'Keep practising. You can do better next time.'}</h2></div>`;questions.forEach((q,i)=>{const ua=answers[i],ok=ua===q.answer,div=document.createElement('div');div.className='card review-card';div.innerHTML=`<h3 class="review-question">${i+1}. ${q.q}<span style="float:right">${ok?'1':'0'} / 1 point</span></h3><p>Your Answer: <span class="${ok?'correct':'wrong'}">${ok?'✔ Correct':'✘ Wrong'}</span></p>${q.options.map((opt,idx)=>{let cls='';if(idx===q.answer)cls='correct-option';if(idx===ua&&idx!==q.answer)cls='wrong-option';return `<div class="option ${cls}">${String.fromCharCode(65+idx)}. ${opt}</div>`}).join('')}<p><strong>Correct Answer:</strong> ${String.fromCharCode(65+q.answer)}. ${q.options[q.answer]}</p><p style="white-space:pre-wrap;"><strong>Explanation:</strong> ${q.explanation}</p>`;result.appendChild(div)})}
+</script>
+</body>
+</html>
